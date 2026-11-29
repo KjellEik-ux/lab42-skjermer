@@ -1,5 +1,5 @@
 {
-  "oppdatert": "2026-11-27T10:12",
+  "oppdatert": "2026-11-29T13:47",
   "undertittel": "Lager og verksted",
   "beskjed": "Oh brodder, where art thou? ❄️ Det er glatt ute – husk broddene!",
   "skjermer": {
@@ -622,5 +622,8 @@
         }
       ]
     }
-  ]
+  ],
+  "jul": {
+    "aktiv": true
+  }
 }

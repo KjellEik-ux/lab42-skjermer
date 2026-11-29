@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LAB42 Skjerm</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Geist+Mono:wght@400;500&display=swap">
 <style>
 /* shadcn/ui – zinc, dark */
 :root{
@@ -183,6 +183,51 @@ body.portrait main.v-kalender .day .n{font-size:20px}
 body.portrait main.v-kalender .ev{font-size:14px;padding:5px 6px}
 body.portrait main.v-kalender .ev b{font-size:12px}
 body.portrait main.v-kalender .legend{flex-direction:column;align-items:flex-end;gap:6px}
+
+/* ===== JULEMODUS (slås på med "jul": {"aktiv": true} i data.json) ===== */
+body.jul{background:#06140f}
+body.jul header,body.jul footer{display:none}
+body.jul #stage{padding:0;gap:0;background:radial-gradient(120% 90% at 50% 0%,#123a2a 0%,#0a2118 45%,#06140f 100%)}
+body.jul main{position:relative;flex:1;display:block}
+#snow{position:absolute;inset:0;pointer-events:none;z-index:5}
+.jw{position:absolute;inset:0;display:flex;color:#fdf6e3;font-family:Geist,system-ui,sans-serif}
+.jw .serif{font-family:Fraunces,Georgia,serif;font-optical-sizing:auto}
+.jw .gold{color:#f5c76b}
+.jw .red{color:#ff6b5e}
+.jtxt{flex:1;display:flex;flex-direction:column;justify-content:center;padding:0 0 0 110px;position:relative;z-index:3}
+.jart{flex:none;width:820px;display:grid;place-items:center;position:relative;z-index:2}
+.jkick{display:inline-flex;align-items:center;gap:14px;font-size:24px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#f5c76b}
+.jkick::before{content:"";width:46px;height:2px;background:#f5c76b}
+.jh{font-size:150px;line-height:.95;font-weight:700;letter-spacing:-.035em;margin:22px 0 26px}
+.jh em{font-style:italic;font-weight:500;color:#ff6b5e}
+.jp{font-size:38px;line-height:1.35;color:#d9e6dc;max-width:900px;font-weight:400}
+.jmeta{display:flex;gap:18px;margin-top:46px;flex-wrap:wrap}
+.jchip{display:inline-flex;align-items:center;gap:12px;font-size:28px;font-weight:600;padding:14px 26px;border-radius:999px;border:2px solid rgba(245,199,107,.45);background:rgba(245,199,107,.08)}
+.jchip.red{border-color:rgba(255,107,94,.5);background:rgba(255,107,94,.1);color:#ffd5cf}
+.jcount{display:flex;align-items:baseline;gap:30px}
+.jcount b{font-size:420px;line-height:.8;font-weight:700;letter-spacing:-.06em;color:#f5c76b;font-variant-numeric:tabular-nums;text-shadow:0 0 80px rgba(245,199,107,.25)}
+.jcount span{font-size:64px;line-height:1.05;font-weight:600}
+.jprog{margin-top:30px;display:flex;flex-direction:column;gap:6px;max-width:980px}
+.jprog div{display:grid;grid-template-columns:170px 1fr;gap:28px;align-items:baseline;padding:20px 0;border-bottom:1px dashed rgba(253,246,227,.18);font-size:40px;font-weight:500}
+.jprog div:last-child{border:0}
+.jprog i{font-style:normal;font-family:"Geist Mono",monospace;font-size:34px;color:#f5c76b}
+.jclock{position:absolute;right:56px;top:44px;z-index:6;font-family:"Geist Mono",monospace;font-size:44px;font-weight:500;color:rgba(253,246,227,.75)}
+.jfoot{position:absolute;left:110px;bottom:40px;z-index:6;font-size:20px;letter-spacing:.2em;text-transform:uppercase;color:rgba(253,246,227,.4)}
+.jground{position:absolute;left:0;right:0;bottom:0;height:120px;z-index:1;background:linear-gradient(transparent,rgba(255,255,255,.07));}
+.bulb{animation:tw 2.4s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:1}50%{opacity:.25}}
+.swing{transform-origin:50% 0;animation:sw 5s ease-in-out infinite}
+@keyframes sw{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+.star{transform-box:fill-box;transform-origin:center;animation:st 3s ease-in-out infinite}
+@keyframes st{0%,100%{filter:drop-shadow(0 0 10px #f5c76b)}50%{filter:drop-shadow(0 0 34px #f5c76b)}}
+/* stående (skjerm 1) */
+body.portrait.jul .jw{flex-direction:column}
+body.portrait.jul .jart{order:-1;width:auto;height:1180px;padding:130px 60px 0}
+body.portrait.jul .jtxt{padding:0 80px 150px;justify-content:center}
+body.portrait.jul .jh{font-size:120px;margin:14px 0 10px}
+body.portrait.jul .jcount b{font-size:300px}
+body.portrait.jul .jcount span{font-size:54px}
+body.portrait.jul .jfoot{left:80px}
 </style>
 </head>
 <body>
@@ -240,7 +285,8 @@ const fmtWd={format:d=>DAG[d.getDay()]};
 const fmtDm={format:d=>`${d.getDate()}. ${MND[d.getMonth()]} ${d.getFullYear()}`};
 function tick(){const n=osloNow();
   document.getElementById('clock').textContent=`${String(n.getHours()).padStart(2,'0')}:${String(n.getMinutes()).padStart(2,'0')}`;
-  document.getElementById('date').innerHTML=`<b>${fmtWd.format(n)}</b>${fmtDm.format(n)}`;}
+  document.getElementById('date').innerHTML=`<b>${fmtWd.format(n)}</b>${fmtDm.format(n)}`;
+  const jc=document.getElementById('jclock');if(jc)jc.textContent=`${String(n.getHours()).padStart(2,'0')}:${String(n.getMinutes()).padStart(2,'0')}`;}
 setInterval(tick,1000);tick();
 
 function groupTasks(list){const g=[],idx={};for(const t of list||[]){const k=t.kategori||'Annet';if(!(k in idx)){idx[k]=g.length;g.push({k,items:[]});}g[idx[k]].items.push(t);}return g;}
@@ -393,12 +439,86 @@ function autofit(){
   });
 }
 
+
+// ===== JULEMODUS =====
+// Tegninger: et kryssfinértre (som fra CNC-fresen), verktøy-julekuler og gaver
+function svgTree(){
+  const L=[[300,90,150,250],[300,190,215,370],[300,300,280,500],[300,430,340,650]];
+  const greens=['#1f7a4d','#1a6a43','#165c3a','#124f32'];
+  let t='';
+  L.slice().reverse().forEach(([x,y,w,b],i)=>{const g=greens[3-i];
+    t+=`<path d="M${x} ${y} L${x+w} ${b} L${x-w} ${b} Z" fill="${g}" stroke="#c9a46a" stroke-width="5" stroke-linejoin="round"/>`;
+    t+=`<path d="M${x} ${y+22} L${x+w-26} ${b-14} L${x-w+26} ${b-14} Z" fill="none" stroke="rgba(201,164,106,.35)" stroke-width="2" stroke-dasharray="6 9"/>`;});
+  const cols=['#ff6b5e','#f5c76b','#fdf6e3','#7fd1ff'];
+  const pts=[[300,170],[250,230],[350,236],[205,330],[300,300],[395,340],[260,400],[345,410],[160,470],[440,475],[220,520],[300,480],[380,540],[120,620],[200,600],[300,590],[400,610],[480,625],[250,560]];
+  t+=pts.map(([x,y],i)=>`<circle class="bulb" cx="${x}" cy="${y}" r="13" fill="${cols[i%4]}" style="animation-delay:${(i*0.37)%2.4}s;filter:drop-shadow(0 0 10px ${cols[i%4]})"/>`).join('');
+  t+=`<rect x="270" y="650" width="60" height="70" rx="4" fill="#8a5a34" stroke="#c9a46a" stroke-width="5"/>`;
+  t+=`<path class="star" d="M300 28 l22 46 50 6 -37 34 10 50 -45 -25 -45 25 10 -50 -37 -34 50 -6z" fill="#f5c76b"/>`;
+  return `<svg viewBox="0 0 600 740" style="width:100%;height:100%;max-height:900px">${t}</svg>`;
+}
+const TOOL={
+  skiftenokkel:'<path d="M-30 30 L12 -12 M12 -12 a22 22 0 1 0 18 -30 l-12 12 -10 -2 -2 -10 12 -12 a22 22 0 0 0 -30 18" fill="none" stroke="#06140f" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>',
+  hammer:'<path d="M-26 -22 h40 l14 10 -14 10 h-40 z M-6 -2 v38" fill="none" stroke="#06140f" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>',
+  sagblad:'<circle r="30" fill="none" stroke="#06140f" stroke-width="7" stroke-dasharray="7 5"/><circle r="10" fill="#06140f"/>',
+  skrue:'<path d="M-24 -26 h48 M0 -26 v56 M-12 -10 l24 8 M-12 4 l24 8 M-12 18 l24 8" fill="none" stroke="#06140f" stroke-width="8" stroke-linecap="round"/>',
+  tannhjul:'<circle r="18" fill="none" stroke="#06140f" stroke-width="9"/><path d="M0 -34v12M0 22v12M-34 0h12M22 0h12M-24 -24l8 8M16 16l8 8M-24 24l8 -8M16 -16l8 -8" stroke="#06140f" stroke-width="9" stroke-linecap="round"/>'
+};
+function svgOrnaments(){
+  const o=[[110,250,'#ff6b5e','skiftenokkel',0],[290,420,'#f5c76b','hammer',1.1],[470,200,'#7fd1ff','tannhjul',.5],[650,360,'#ff6b5e','sagblad',1.7],[380,640,'#fdf6e3','skrue',.9],[580,700,'#f5c76b','tannhjul',2.2],[180,560,'#7fd1ff','sagblad',1.4]];
+  return `<svg viewBox="0 0 760 900" style="width:100%;height:100%">${o.map(([x,len,c,tool,dl])=>`<g transform="translate(${x} 0)"><g class="swing" style="animation-delay:-${dl}s">
+    <line x1="0" y1="0" x2="0" y2="${len-62}" stroke="rgba(245,199,107,.6)" stroke-width="3"/>
+    <rect x="-14" y="${len-74}" width="28" height="20" rx="4" fill="#c9a46a"/>
+    <circle cx="0" cy="${len}" r="62" fill="${c}" style="filter:drop-shadow(0 0 24px ${c}55)"/>
+    <circle cx="-20" cy="${len-22}" r="14" fill="rgba(255,255,255,.35)"/>
+    <g transform="translate(0 ${len+4})">${TOOL[tool]}</g></g></g>`).join('')}</svg>`;
+}
+function svgGifts(){
+  const g=[[60,520,230,230,'#ff6b5e','#f5c76b'],[300,430,260,320,'#1f7a4d','#ff6b5e'],[580,560,180,190,'#f5c76b','#1f7a4d'],[190,330,170,190,'#7fd1ff','#fdf6e3'],[470,300,150,130,'#fdf6e3','#ff6b5e']];
+  return `<svg viewBox="0 0 800 800" style="width:100%;height:100%">${g.map(([x,y,w,h,c,r])=>`<g>
+    <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="${c}"/>
+    <rect x="${x+w/2-14}" y="${y}" width="28" height="${h}" fill="${r}"/>
+    <rect x="${x}" y="${y+h*.3-14}" width="${w}" height="28" fill="${r}"/>
+    <path d="M${x+w/2} ${y} c-40 -50 -80 -10 -50 10 z M${x+w/2} ${y} c40 -50 80 -10 50 10 z" fill="none" stroke="${r}" stroke-width="12" stroke-linejoin="round"/></g>`).join('')}</svg>`;
+}
+function dagerTilJul(){const n=osloNow();n.setHours(0,0,0,0);let j=new Date(n.getFullYear(),11,24);if(n>j)j=new Date(n.getFullYear()+1,11,24);return Math.round((j-n)/864e5);}
+function renderJul(d,J){
+  const dager=dagerTilJul();
+  const tittel=esc(J.tittel||'Juleverksted');
+  const tekst=esc(J.tekst||'Nissens verksted har flyttet inn – med lager, fres og 3D-printer.');
+  const chips=[J.dato?`<span class="jchip">📅 ${esc(J.dato)}</span>`:'',J.tid?`<span class="jchip">🕓 ${esc(J.tid)}</span>`:'',J.sted?`<span class="jchip red">📍 ${esc(J.sted)}</span>`:''].join('');
+  const count=dager===0?`<div class="jcount"><span class="serif" style="font-size:150px">God jul! 🎄</span></div>`:`<div class="jcount"><b>${dager}</b><span>${dager===1?'dag':'dager'}<br>til julaften</span></div>`;
+  const prog=(J.program||[]).length?`<div class="jprog">${J.program.map(p=>`<div><i>${esc(p.tid||'')}</i><span>${esc(p.tekst||'')}</span></div>`).join('')}</div>`:'';
+  const hilsen=esc(J.hilsen||'God jul fra LAB42');
+  let txt,art;
+  switch(SCREEN){
+    case '1': txt=`<div class="jkick">LAB42 · ${tittel}</div>${count}`;art=svgTree();break;
+    case '3': txt=`<div class="jkick">Nedtelling</div>${count}${(J.beskjed||d.beskjed)?`<p class="jp" style="margin-top:40px">${esc(J.beskjed||d.beskjed)}</p>`:''}`;art=svgOrnaments();break;
+    case '4': txt=prog?`<div class="jkick">Program</div><div class="jh serif" style="font-size:110px;margin-bottom:6px">${tittel}</div>${prog}`:`<div class="jkick">Desember på verkstedet</div><div class="jh serif">Gløgg, pynt og <em>pepper­kaker</em></div><p class="jp">${esc(J.tekst4||'Snart er det jul – og alle pakker er pakket (nesten).')}</p>`;art=svgGifts();break;
+    case '5': txt=`<div class="jkick">Fra lager og verksted</div><div class="jh serif">${hilsen.replace(/(jul)/i,'<em>$1</em>')}</div><p class="jp">${esc(J.hilsentekst||'Takk for innsatsen i år!')}</p>`;art=svgOrnaments();break;
+    default: txt=`<div class="jkick">LAB42 · Desember</div><div class="jh serif">${tittel.replace(/(verksted)/i,'<br><em>$1</em>')}</div>${tekst?`<p class="jp">${tekst}</p>`:''}<div class="jmeta">${chips}</div>`;art=svgTree();
+  }
+  document.getElementById('main').innerHTML=`<div class="jw"><div class="jtxt">${txt}</div><div class="jart">${art}</div></div><div class="jground"></div><div class="jclock" id="jclock"></div><div class="jfoot">LAB42 AS · Skjerm ${SCREEN}</div><canvas id="snow"></canvas>`;
+  tick();startSnow();
+}
+let snowRAF=null;
+function startSnow(){
+  const c=document.getElementById('snow');if(!c)return;const W=PORTRAIT?1080:1920,H=PORTRAIT?1920:1080;c.width=W;c.height=H;const x=c.getContext('2d');
+  const F=Array.from({length:110},()=>({x:Math.random()*W,y:Math.random()*H,r:1.5+Math.random()*4.5,v:.4+Math.random()*1.3,w:Math.random()*6.28}));
+  cancelAnimationFrame(snowRAF);
+  (function step(){if(!document.body.classList.contains('jul'))return;x.clearRect(0,0,W,H);x.fillStyle='rgba(255,255,255,.85)';
+    for(const f of F){f.y+=f.v;f.w+=.012;f.x+=Math.sin(f.w)*.6;if(f.y>H+6){f.y=-6;f.x=Math.random()*W;}x.globalAlpha=.35+f.r/9;x.beginPath();x.arc(f.x,f.y,f.r,0,6.28);x.fill();}
+    snowRAF=requestAnimationFrame(step);})();
+}
+
 let lastJSON='';
+function main_reset(){document.getElementById('main').className='';}
 function render(d){
   const cfg=(d.skjermer||{})[SCREEN]||{};
   const view=(cfg.visning||'gjoreliste').toLowerCase();
   setPortrait(!!cfg.vertikal);
   document.body.style.transform=cfg.rotasjon?`rotate(${cfg.rotasjon}deg)`:''; // snur bildet hvis skjermen henger feil vei
+  const J=d.jul;document.body.classList.toggle('jul',!!(J&&J.aktiv));
+  if(J&&J.aktiv){main_reset();renderJul(d,J);return;}
   const n=osloNow();
   document.getElementById('h-title').textContent=cfg.tittel||'Gjøreliste';
   document.getElementById('h-sub').textContent=view==='gjoreliste'?(d.undertittel||'Drift'):(cfg.undertittel||cfg.tittel||'');
