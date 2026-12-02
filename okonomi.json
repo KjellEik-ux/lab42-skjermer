@@ -1,9 +1,9 @@
 {
   "osvFakturert": {
     "maned": "2026-12",
-    "belopEksMva": 4050,
-    "antallFakturaer": 1,
+    "belopEksMva": 6463,
+    "antallFakturaer": 2,
     "forrigeManed": { "maned": "2026-11", "belopEksMva": 21561 },
-    "oppdatert": "2026-12-02T09:41"
+    "oppdatert": "2026-12-02T10:57"
   }
 }
